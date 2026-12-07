@@ -1,0 +1,27 @@
+name: Run AI on Cloud Linux
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "اكتب الأمر أو السؤال للذكاء الاصطناعي"
+        required: true
+        default: "مرحباً، اختبر بيئة Linux السحابية"
+
+jobs:
+  ai-linux-runner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: سحب ملفات المستودع
+        uses: actions/checkout@v4
+
+      - name: تجهيز بيئة Python على Linux
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: تشغيل الذكاء الاصطناعي على Linux السحابي
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python ai_worker.py "${{ github.event.inputs.prompt }}"
