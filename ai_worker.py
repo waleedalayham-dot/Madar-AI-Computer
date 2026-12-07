@@ -18,7 +18,7 @@ def ask_gemini(prompt: str) -> str:
     for model in MODELS:
         url = (
             "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"gemini-2.0-flash:generateContent?key={urllib.parse.quote(api_key)}"
+            f"{model}:generateContent?key={urllib.parse.quote(api_key)}"
         )
         req = urllib.request.Request(
             url,
