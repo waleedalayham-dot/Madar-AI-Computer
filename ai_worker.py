@@ -50,7 +50,7 @@ def ask_gemini(prompt: str) -> str:
                 continue
             raise RuntimeError("\n".join(errors))
 
-    raise RuntimeError("فشلت كل النماذج (404):\n" + "\n".join(errors))
+    raise RuntimeError("فشلت كل النماذج:\n" + "\n".join(errors))
 
 
 def main() -> None:
